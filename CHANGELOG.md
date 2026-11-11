@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-11
+
+- Linked the rating in `ACR.md` to its page on aicoderating.com.
+
 ## 2026-10-21
 
 - Changed `docker-compose.yml` to publish port 8092 on 127.0.0.1 by default instead of on every address. `8092:5000` made Docker listen on all of the host's addresses, including a public IP, so the app could be reached directly and skip any reverse proxy in front of it. Docker's port rules can also bypass host firewalls such as ufw. The port line is now `${BIND_ADDRESS:-127.0.0.1}:8092:5000`, so a different address can be set with `BIND_ADDRESS`, in the shell or in a `.env` file next to `docker-compose.yml`. `.gitignore` now excludes `.env`, so a server's own address stays out of the repo.
